@@ -17,6 +17,12 @@ specification **for every state and every input**, checked by kernel reduction
 and lifted across cycles by induction. No SAT solver is trusted and no
 `native_decide` is used.
 
+The proof: [github.com/jyh/saltworks](https://github.com/jyh/saltworks/blob/52fe75df16c50729eabf4aaba3346e98165e8a79/SaltWorks/Silicon/Equiv/SwitchRefinement.lean),
+`SaltWorks/Silicon/Equiv/SwitchRefinement.lean` `switch_step_eq` at `52fe75d` (all 512
+state-input combinations, by the kernel certificate `switch_step_sliced`; the cycle lift is
+the generic `iterate_congr` in the same file, which no theorem there applies to this netlist
+by name); its axiom audit is the `#audit_axioms` line at that file's foot.
+
 **A banyan routes correctly only when the destinations presented to it are
 sorted.** Of all 40,320 full-load permutations, exactly **4,096 (10.16 %)** route
 without internal collision. The Batcher sorter that would guarantee sortedness is
