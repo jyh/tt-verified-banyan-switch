@@ -14,7 +14,7 @@ element's gate netlist is **proved equivalent to its specification inside the Le
 It recreates the banyan half of **US Patent 4,910,730** (1988) — a high-speed
 ATM packet switch built as two chips, a Batcher sorter and a banyan router. That
 two-chip partition is also the proof's partition: the sorter is the *hypothesis*,
-the banyan is the *theorem*. This chip is the proved half.
+the banyan is the *theorem*. This design is the proved half.
 
 **The fabric.** Twelve 2×2 switch elements in three stages. Each element latches
 two bits per frame — an activity bit and one destination-address bit — and then
@@ -49,7 +49,7 @@ standard Lean axioms.
 **What is not proved.** A banyan routes correctly only when the destinations
 presented to it are **sorted**. Measured: of all 40,320 full-load permutations,
 exactly **4,096 (10.16%)** route without internal collision — one per switch
-setting. The Batcher sorter that would guarantee sortedness is not on this chip,
+setting. The Batcher sorter that would guarantee sortedness is not in this design,
 in silicon or in Lean. So this is a correct router given a correct input order,
 and the ordering must come from off-chip. That was the 1988 architecture too.
 
@@ -82,7 +82,7 @@ and the affected packets are lost.
 | | rate | what it is |
 |---|---|---|
 | **the logic** | **89 Mbit/s per link** (102 typical) | post-place-and-route signoff STA, slow corner `ss_100C_1v60`. The fabric is bit-serial, so MHz *is* Mbit/s per link |
-| **this chip** | **25 Mbit/s per link** | what `info.yaml` requests. **A pad limit, not a core limit** — the TinyTapeout pad's maximum *output* rate is 33 MHz, half its input ceiling, and a bit-serial fabric toggles every output every cycle |
+| **this design** | **25 Mbit/s per link** | what `info.yaml` requests. **A pad limit, not a core limit** — the TinyTapeout pad's maximum *output* rate is 33 MHz, half its input ceiling, and a bit-serial fabric toggles every output every cycle |
 | the harness | shared | the demo rate is set by the pinout and the board, not by the fabric |
 
 Signoff, all nine corners: **zero setup violations, zero hold violations**, worst

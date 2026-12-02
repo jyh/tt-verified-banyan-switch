@@ -1,11 +1,11 @@
-# Verified 2×2 element in the 8×8 fabric of a bit-serial Batcher–banyan switch — TinyTapeout TTSKY26c
+# Verified 2×2 element in the 8×8 fabric of a bit-serial Batcher–banyan switch — designed for TinyTapeout TTSKY26c; its slot went to the neural-dataflow fabric on 2026-08-20, so this design was not fabricated
 
 A self-routing 8×8 packet switch fabric of twelve 2×2 elements, whose **element's gate netlist is
 proved equivalent to its specification inside the Lean kernel**. It recreates the
 banyan half of **US Patent 4,910,730** (1988) — an ATM packet switch built as
 two chips, a Batcher sorter and a banyan router. That two-chip partition is also
 the proof's partition: the sorter is the *hypothesis*, the banyan is the
-*theorem*. **This chip is the proved half.**
+*theorem*. **This design is the proved half.**
 
 Read the datasheet first: [`docs/info.md`](docs/info.md).
 
@@ -20,7 +20,7 @@ and lifted across cycles by induction. No SAT solver is trusted and no
 **A banyan routes correctly only when the destinations presented to it are
 sorted.** Of all 40,320 full-load permutations, exactly **4,096 (10.16 %)** route
 without internal collision. The Batcher sorter that would guarantee sortedness is
-on neither this chip nor in Lean. So this is a correct router *given a correct
+in neither this design nor Lean. So this is a correct router *given a correct
 input order*, and the ordering must come from off-chip — as it did in 1988.
 
 ## Layout of this directory
