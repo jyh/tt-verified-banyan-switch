@@ -10,7 +10,7 @@
 #
 # ⚠️ PROJECT_SOURCES must be kept in sync BY HAND with `source_files` in
 #    info.yaml. Nothing in TinyTapeout's flow checks that they agree.
-#    `../validate.py` does — run it after touching either.
+#    `validate.py` in saltworks, SaltWorks/Silicon/TT/, does.
 
 # DELIBERATE DIVERGENCE FROM THE TEMPLATE, so it does not read as an oversight:
 # the template declares `FST ?= -fst` and then never references it, while its
