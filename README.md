@@ -30,8 +30,12 @@ The script replaces each logic cell by and, or and not gates, from a table of it
 Its check simulates the result beside the source netlist, with the formulas of the
 PDK's Liberty file, on 32 random inputs. The cells are also modelled in Lean, in
 [`Sky130.lean`](https://github.com/jyh/saltworks/blob/master/SaltWorks/Silicon/Cells/Sky130.lean),
-and each model is proved equal to its Liberty formula, but no theorem ties those models
-to the script's table.
+and each model is proved equal to its Liberty formula. For each row of the script's
+table, the gates that it writes for a lone cell are proved equal to that cell's model
+([`ExpandRows.lean`](https://github.com/jyh/saltworks/blob/master/SaltWorks/Silicon/Cells/ExpandRows.lean)).
+Not proved: that it writes the same gates for a cell inside a netlist, that it joins the
+cells rightly, and that the wires we name to it as the element's ports and as the
+flip-flops' inputs and outputs are the right ones (the flip-flops are not in the table).
 
 **The fabric.** A Lean model of the fabric, twelve copies of a function that is
 proved equal to the element's specification, is proved to deliver every packet in
